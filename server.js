@@ -37,8 +37,16 @@ async function serveFile(filePath, res) {
 
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, `http://localhost:${port}`);
-  const requestedPath = pathname === '/' ? '/index.html' : pathname;
-  const filePath = path.join(publicDir, requestedPath);
+  const normalizedPath = path.posix.normalize(pathname);
+  const relativePath = normalizedPath === '/' ? 'index.html' : normalizedPath.replace(/^\//, '');
+  const filePath = path.resolve(publicDir, relativePath);
+
+  if (!filePath.startsWith(publicDir + path.sep) && filePath !== publicDir) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    res.end('Forbidden');
+    return;
+  }
+
   await serveFile(filePath, res);
 });
 
