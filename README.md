@@ -45,6 +45,27 @@ Welcome to my GitHub profile! I’m passionate about securing systems, networks,
 
 Thanks for stopping by! Let’s secure the world, one system at a time. 🔐
 
+## Running the job tracker locally
+
+This repository also contains the single-page job application tracker. Here's the quickest way to run it:
+
+1. Install a recent version of Node.js (v18+ recommended).
+2. Clone the repository and move into it:
+
+   ```bash
+   git clone https://github.com/YousifAlmaweri/YousifAlmaweri.git
+   cd YousifAlmaweri
+   ```
+
+3. Start the local server (no dependencies to install):
+
+   ```bash
+   npm start
+   ```
+
+4. Open your browser to http://localhost:3000 to use the tracker. The app saves data to your browser's localStorage, so entries persist between sessions on the same device.
+5. When you're done, press `Ctrl + C` in the terminal to stop the server.
+
 <!---
 YousifAlmaweri/YousifAlmaweri is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 You can click the Preview link to take a look at your changes.

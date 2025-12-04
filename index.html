@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Job search companion</p>
+        <h1>Stay on top of every application</h1>
+        <p class="lede">Log new roles, capture the details, and keep your progress organized in one simple view. Your data lives in your browser so you stay in control.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="pill">Live in your browser • Auto-saves</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Add application</p>
+            <h2>Create a new entry</h2>
+          </div>
+        </div>
+        <form id="application-form" class="form-grid">
+          <label class="field">
+            <span>Company</span>
+            <select name="company" id="company-select" required></select>
+          </label>
+          <div class="field inline-field">
+            <label class="field__inline-label" for="new-company">Add company</label>
+            <input type="text" id="new-company" placeholder="Not listed? Add it" />
+            <button type="button" id="add-company" class="ghost">Add to list</button>
+          </div>
+          <label class="field">
+            <span>Role</span>
+            <input type="text" name="role" placeholder="Network Engineer Intern" required />
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input type="text" name="location" placeholder="Remote" />
+          </label>
+          <label class="field">
+            <span>Source</span>
+            <input type="text" name="source" placeholder="Company site, referral, LinkedIn..." />
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select name="status">
+              <option value="Applied">Applied</option>
+              <option value="Phone Screen">Phone Screen</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Stage / Next step</span>
+            <input type="text" name="stage" placeholder="Waiting on recruiter" />
+          </label>
+          <label class="field">
+            <span>Applied on</span>
+            <input type="date" name="appliedDate" />
+          </label>
+          <label class="field">
+            <span>Job link</span>
+            <input type="url" name="link" placeholder="https://" />
+          </label>
+          <label class="field field--wide">
+            <span>Notes</span>
+            <textarea name="notes" rows="3" placeholder="Interview panel names, resume version, follow-up reminders..."></textarea>
+          </label>
+          <button type="submit" class="cta">Save application</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h2>Pipeline overview</h2>
+          </div>
+          <div class="filters">
+            <label>
+              <span>Status</span>
+              <select id="status-filter">
+                <option value="all">All</option>
+                <option value="Applied">Applied</option>
+                <option value="Phone Screen">Phone Screen</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </label>
+            <label>
+              <span>Sort</span>
+              <select id="sort-order">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="company">Company (A-Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="summary" class="summary"></div>
+        <div id="application-list" class="cards"></div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
