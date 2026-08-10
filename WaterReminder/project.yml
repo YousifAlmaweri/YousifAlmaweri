@@ -1,0 +1,159 @@
+name: HydrateNag
+options:
+  bundleIdPrefix: com.yousifalmaweri.hydratenag
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: "REPLACE_WITH_YOUR_TEAM_ID"
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  WaterKit:
+    path: Shared/WaterKit
+
+targets:
+  HydrateNag:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: iOS/HydrateNag
+    resources:
+      - path: iOS/HydrateNag/Assets.xcassets
+    info:
+      path: iOS/HydrateNag/Info.plist
+      properties:
+        CFBundleDisplayName: HydrateNag
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - fetch
+          - remote-notification
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSUserNotificationsUsageDescription: "HydrateNag reminds you to drink water throughout the day."
+        ITSAppUsesNonExemptEncryption: false
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.yousifalmaweri.hydratenag.refresh
+        WKCompanionAppBundleIdentifier: com.yousifalmaweri.hydratenag
+    entitlements:
+      path: iOS/HydrateNag/HydrateNag.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yousifalmaweri.hydratenag
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yousifalmaweri.hydratenag
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - package: WaterKit
+      - target: HydrateNagWidgetExtension
+        embed: true
+      - target: "HydrateNag Watch App"
+        embed: true
+
+  HydrateNagWidgetExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: iOS/HydrateNagWidget
+    resources:
+      - path: iOS/HydrateNagWidget/Assets.xcassets
+    info:
+      path: iOS/HydrateNagWidget/Info.plist
+      properties:
+        CFBundleDisplayName: HydrateNag Widget
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: iOS/HydrateNagWidget/HydrateNagWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yousifalmaweri.hydratenag
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yousifalmaweri.hydratenag.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: WaterKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+
+  "HydrateNag Watch App":
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: watchOS/HydrateNag Watch App
+    resources:
+      - path: watchOS/HydrateNag Watch App/Assets.xcassets
+    info:
+      path: watchOS/HydrateNag Watch App/Info.plist
+      properties:
+        CFBundleDisplayName: HydrateNag
+        WKApplication: true
+        WKRunsIndependentlyOfCompanionApp: true
+        NSUserNotificationsUsageDescription: "HydrateNag reminds you to drink water throughout the day."
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: watchOS/HydrateNag Watch App/HydrateNagWatch.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yousifalmaweri.hydratenag
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yousifalmaweri.hydratenag.watchkitapp
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: WaterKit
+      - target: HydrateNagWatchWidgetExtension
+        embed: true
+
+  HydrateNagWatchWidgetExtension:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: watchOS/HydrateNagWatchWidget
+    resources:
+      - path: watchOS/HydrateNagWatchWidget/Assets.xcassets
+    info:
+      path: watchOS/HydrateNagWatchWidget/Info.plist
+      properties:
+        CFBundleDisplayName: HydrateNag Complication
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: watchOS/HydrateNagWatchWidget/HydrateNagWatchWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yousifalmaweri.hydratenag
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yousifalmaweri.hydratenag.watchkitapp.widget
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: WaterKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
